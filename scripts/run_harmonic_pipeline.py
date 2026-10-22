@@ -57,9 +57,16 @@ def shap_folds(models, X, M, folds, cols, names) -> dict:
     return {"per_fold_top20": tops, "stable_in_4_of_5_folds": sorted(n for n, c in count.items() if c >= 4)}
 
 
-def sets_for(halves) -> list[dict]:
-    sets = [s for s in P.case_control_sets(P.SOURCE_DB, halves=halves, categories=CATS)
+def sets_for(halves, ordered: bool = False, drop_games: bool = False) -> list[dict]:
+    """Defaults reproduce the published runs. ordered=True: rows sorted (preprocessing.load_events), so the Death
+    subsample no longer depends on the database file's row order. drop_games=True: Prize sets whose event falls
+    during an Olympic Games are dropped, as run_bphs_engine.load always did (scripts/discovery_v2_parity_check.games);
+    the published harmonic runs kept them."""
+    sets = [s for s in P.case_control_sets(P.SOURCE_DB, halves=halves, categories=CATS, ordered=ordered)
             if not math.isnan(s["natal"][P.NATAL.index("Ascendant")])]
+    if drop_games:
+        from scripts.discovery_v2_parity_check import games
+        sets = [s for s in sets if not (s["category"] == "Prize" and games(s["jds"][0]))]
     rng = np.random.default_rng(1)
     death = [i for i, s in enumerate(sets) if s["category"] == "Death"]
     drop = set(rng.choice(death, size=max(0, len(death) - DEATH_SAMPLE), replace=False).tolist())

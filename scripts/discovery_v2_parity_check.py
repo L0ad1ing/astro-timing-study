@@ -27,8 +27,18 @@ from src.discovery_v2 import matched_controls as MC      # noqa: E402
 from src.discovery_v2 import rule_evaluator as E         # noqa: E402
 
 
-# Olympic Games (start, end), summer and winter 1948-2022, from memory (approximate: ±3 days slack in games()).
-GAMES = [("1948-01-30", "1948-02-08"), ("1948-07-29", "1948-08-14"), ("1952-02-14", "1952-02-25"),
+# Olympic Games (start, end), summer and winter. 1948-2022 from memory (approximate: ±3 days slack in games()).
+# Extended 2026-10-19 to the whole study period (events up to STUDY_CUTOFF 2026-09-30; review finding): 1924-1936
+# and 2024-2026, with competition dates (first to last event, which for 1924 and 1928 began weeks before the
+# opening ceremony; Olympedia "competition dates"). Runs before this date used only the 1948-2022 entries
+# (GAMES_1948_2022), so reruns of run_bphs_engine / this script after it can keep fewer Prize sets than the
+# published results (README.md, "Reproducibility notes").
+GAMES_EARLY = [("1924-01-25", "1924-02-05"), ("1924-05-04", "1924-07-27"), ("1928-02-11", "1928-02-19"),
+               ("1928-05-17", "1928-08-12"), ("1932-02-04", "1932-02-15"), ("1932-07-30", "1932-08-14"),
+               ("1936-02-06", "1936-02-16"), ("1936-08-01", "1936-08-16")]
+GAMES_LATE = [("2024-07-24", "2024-08-11"),          # Paris: football and rugby sevens from 24 July, opening 26 July
+              ("2026-02-04", "2026-02-22")]          # Milano-Cortina: curling from 4 February, opening 6 February
+GAMES_1948_2022 = [("1948-01-30", "1948-02-08"), ("1948-07-29", "1948-08-14"), ("1952-02-14", "1952-02-25"),
          ("1952-07-19", "1952-08-03"), ("1956-01-26", "1956-02-05"), ("1956-11-22", "1956-12-08"),
          ("1960-02-18", "1960-02-28"), ("1960-08-25", "1960-09-11"), ("1964-01-29", "1964-02-09"),
          ("1964-10-10", "1964-10-24"), ("1968-02-06", "1968-02-18"), ("1968-10-12", "1968-10-27"),
@@ -41,11 +51,14 @@ GAMES = [("1948-01-30", "1948-02-08"), ("1948-07-29", "1948-08-14"), ("1952-02-1
          ("2006-02-10", "2006-02-26"), ("2008-08-08", "2008-08-24"), ("2010-02-12", "2010-02-28"),
          ("2012-07-27", "2012-08-12"), ("2014-02-07", "2014-02-23"), ("2016-08-05", "2016-08-21"),
          ("2018-02-09", "2018-02-25"), ("2021-07-23", "2021-08-08"), ("2022-02-04", "2022-02-20")]
+GAMES = GAMES_EARLY + GAMES_1948_2022 + GAMES_LATE
 
 
-def games(jd: float, slack: int = 3) -> bool:
+def games(jd: float, slack: int = 3, table=None) -> bool:
+    """Whether jd falls in an Olympic Games (± slack days). table=GAMES_1948_2022 reproduces runs before 2026-10-19."""
     from datetime import date
-    return any(P.jd_noon(date.fromisoformat(a)) - slack <= jd <= P.jd_noon(date.fromisoformat(b)) + slack for a, b in GAMES)
+    return any(P.jd_noon(date.fromisoformat(a)) - slack <= jd <= P.jd_noon(date.fromisoformat(b)) + slack
+               for a, b in (GAMES if table is None else table))
 
 
 def main() -> None:

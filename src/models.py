@@ -14,6 +14,9 @@ check that caught dasha sequence order passing for "timing" (own death, 2026-09-
 from __future__ import annotations
 
 import hashlib
+import inspect
+import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -31,6 +34,40 @@ DEFAULT_COLUMNS = np.setdiff1d(np.arange(F.N_FEATURES), AGE_CLOCK_COLUMNS)
 
 def schema_hash(columns: np.ndarray = DEFAULT_COLUMNS) -> str:
     return hashlib.sha256("\n".join(F.FEATURE_NAMES[i] for i in columns).encode()).hexdigest()[:16]
+
+
+# ── Cache keys ───────────────────────────────────────────────────────────────
+# Review 2026-10-19: caches were keyed by (name, category, event JD) only, so a changed control date, mask, natal
+# chart, rule text or environment variable could be served from a stale cache (docs/stale_results.md). Keys now
+# cover every input that can change the cached output. Old cache files simply miss and are recomputed.
+
+def _jsonable(x):
+    if isinstance(x, np.ndarray):
+        return x.tolist()
+    if isinstance(x, (np.floating, np.integer, np.bool_)):
+        return x.item()
+    return str(x)
+
+
+def sets_fingerprint(sets: list[dict]) -> str:
+    """Hash of every field of every set, in order (dates, mask, natal, birth moment and place, sex, label...)."""
+    h = hashlib.sha256()
+    for s in sets:
+        h.update(json.dumps(s, sort_keys=True, default=_jsonable).encode())
+    return h.hexdigest()
+
+
+def env_fingerprint() -> dict:
+    """Environment variables that change computations (ASTRO_OFFSETS, LILLY_KEY, LILLY_DIR_WINDOW, ...). The
+    database path is left out: the sets' contents are hashed instead."""
+    return {k: v for k, v in sorted(os.environ.items()) if k.startswith(("ASTRO_", "LILLY_")) and k != "ASTRO_SOURCE_DB"}
+
+
+def source_fingerprint(paths) -> str:
+    h = hashlib.sha256()
+    for f in sorted(Path(p) for p in paths):
+        h.update(str(f.name).encode() + b"\0" + f.read_bytes())
+    return h.hexdigest()
 
 
 # ── Feature matrices ─────────────────────────────────────────────────────────
@@ -53,23 +90,31 @@ def matrix(sets: list[dict], cache: Path | None = None, contexts: dict | None = 
            featurizer: Featurizer = FULL) -> tuple[np.ndarray, np.ndarray]:
     """(X, mask): X is (sets, dates, n_features) over each set's case and control dates (uint8, or the
     featurizer's `dtype` — float32 for harmonic_features).
-    Cached by the set keys and the featurizer."""
-    key = hashlib.sha256(("|".join(f"{s['name']}:{s['category']}:{s['jds'][0]}" for s in sets)
-                          + featurizer.name + str(featurizer.n)
-                          + schema_hash(np.arange(F.N_FEATURES))).encode()).hexdigest()[:16]
+    Cached by every field of every set, the featurizer (name, size, its rules and yogas if it has them, the source
+    of its module and of src/features.py) and the relevant environment variables. The mask returned is always
+    built from the current sets, never read from the cache."""
+    M = np.zeros((len(sets), max(len(s["jds"]) for s in sets)), bool)
+    for i, s in enumerate(sets):
+        M[i, :len(s["jds"])] = s["mask"]
     if cache:
+        srcs = {Path(F.__file__), Path(__file__)}
+        try:
+            srcs.add(Path(inspect.getsourcefile(type(featurizer))))
+        except (TypeError, OSError):
+            pass
+        key = hashlib.sha256(json.dumps(
+            [sets_fingerprint(sets), featurizer.name, featurizer.n, schema_hash(np.arange(F.N_FEATURES)),
+             getattr(featurizer, "rules", None), getattr(featurizer, "yogas", None), source_fingerprint(srcs),
+             env_fingerprint()], sort_keys=True, default=_jsonable).encode()).hexdigest()[:16]
         path = Path(cache) / f"X_{key}.npz"
         if path.exists():
-            z = np.load(path)
-            return z["X"], z["mask"]
+            return np.load(path)["X"], M
     contexts = contexts if contexts is not None else {}
-    X = np.zeros((len(sets), max(len(s["jds"]) for s in sets), featurizer.n), getattr(featurizer, "dtype", np.uint8))
-    M = np.zeros(X.shape[:2], bool)
+    X = np.zeros(M.shape + (featurizer.n,), getattr(featurizer, "dtype", np.uint8))
     for i, s in enumerate(sets):
         ctx = contexts.setdefault(s["name"], featurizer.context(s))
         for j, jd in enumerate(s["jds"]):
             X[i, j] = featurizer.features(ctx, jd)
-        M[i, :len(s["jds"])] = s["mask"]
     if cache:
         Path(cache).mkdir(parents=True, exist_ok=True)
         np.savez_compressed(Path(cache) / f"X_{key}.npz", X=X, mask=M)

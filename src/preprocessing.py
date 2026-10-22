@@ -154,11 +154,16 @@ def load_people(source: Path = SOURCE_DB) -> dict[str, dict]:
     return people
 
 
-def load_events(source: Path = SOURCE_DB) -> list[tuple]:
+def load_events(source: Path = SOURCE_DB, ordered: bool = False) -> list[tuple]:
+    """Event rows. ordered=False (default) keeps SQLite's row order, which every published result used; it decides
+    which label a duplicated (person, type, date) keeps, the Death subsample and the mismatched-chart donors, so
+    it is left as it was. ordered=True sorts by name, date, category and label: deterministic whatever the file's
+    physical order (new analyses from 2026-10-19 on: scripts/reanalyse_robust.py Part B)."""
     with sqlite3.connect(f"file:{source}?mode=ro", uri=True) as c:
         return c.execute(f"SELECT name, event_category, event_date, birth_jd, event_label FROM ml_features "
                          f"WHERE {EVENT_FILTER} AND event_category IS NOT NULL "
-                         "AND event_date IS NOT NULL AND birth_jd IS NOT NULL").fetchall()
+                         "AND event_date IS NOT NULL AND birth_jd IS NOT NULL"
+                         + (" ORDER BY name, event_date, event_category, event_label" if ordered else "")).fetchall()
 
 
 def death_dates(rows: list[tuple]) -> dict[str, float]:
@@ -181,11 +186,11 @@ def control_offsets(category: str) -> tuple:
     return (-4, -3, -2, -1) if category == "Death" else (-3, -1, 1, 3)
 
 
-def case_control_sets(source: Path = SOURCE_DB, halves=(0,), categories=CATEGORIES) -> list[dict]:
+def case_control_sets(source: Path = SOURCE_DB, halves=(0,), categories=CATEGORIES, ordered: bool = False) -> list[dict]:
     """Case-control sets, one per usable (person, event type, date). Half 1 is retired: pass
-    halves=(1,) only for lock-box-free diagnostics that were pre-registered."""
+    halves=(1,) only for lock-box-free diagnostics that were pre-registered. ordered: see load_events."""
     people = load_people(source)
-    rows = load_events(source)
+    rows = load_events(source, ordered)
     died = death_dates(rows)
     cutoff = jd_noon(STUDY_CUTOFF)
     seen, out = set(), []

@@ -92,12 +92,21 @@ def clogit(X: np.ndarray, mask: np.ndarray, iters: int = 50) -> dict:
 
 
 def bh(p: np.ndarray) -> np.ndarray:
+    """Benjamini-Hochberg q-values over the finite p-values; a NaN p gets a NaN q and does not count towards m.
+    (Before 2026-10-19 one NaN p made every q NaN: np.minimum.accumulate carries a NaN down the ranks. With no NaN
+    the result is unchanged.)"""
     p = np.asarray(p, float)
-    order = np.argsort(p)
-    ranked = p[order] * len(p) / np.arange(1, len(p) + 1)
+    out = np.full(p.shape, np.nan)
+    ok = np.isfinite(p)
+    f = p[ok]
+    if not len(f):
+        return out
+    order = np.argsort(f)
+    ranked = f[order] * len(f) / np.arange(1, len(f) + 1)
     q = np.minimum.accumulate(ranked[::-1])[::-1]
-    out = np.empty_like(q)
-    out[order] = np.minimum(q, 1)
+    qf = np.empty_like(q)
+    qf[order] = np.minimum(q, 1)
+    out[ok] = qf
     return out
 
 

@@ -61,12 +61,21 @@ def placebo_c_index(models: list, X: np.ndarray, M: np.ndarray, folds: np.ndarra
 
 
 def mismatched_chart_c(models: list, sets: list[dict], folds: np.ndarray, rng: np.random.Generator,
-                       columns=Mo.DEFAULT_COLUMNS, permutations: int = 3, featurizer=Mo.FULL) -> dict:
+                       columns=Mo.DEFAULT_COLUMNS, permutations: int = 3, featurizer=Mo.FULL,
+                       distinct_donors: bool = False) -> dict:
+    """distinct_donors=False is the published draw, in which a set can draw a set of the same person (its own chart,
+    which dilutes the mismatch); True redraws those (new analyses only, review 2026-10-19). True consumes extra
+    random numbers, so later permutations differ too."""
     fm = _fold_models(models, folds)
     pool = [s["natal"] for s in sets]
+    names = [s["name"] for s in sets]
     results = []
     for _ in range(permutations):
         donors = rng.integers(0, len(pool), len(sets))
+        if distinct_donors and len(set(names)) > 1:
+            for i in range(len(sets)):
+                while names[donors[i]] == names[i]:
+                    donors[i] = rng.integers(0, len(pool))
         per_set = []
         for i, s in enumerate(sets):
             ctx = featurizer.context({**s, "natal": pool[donors[i]]})

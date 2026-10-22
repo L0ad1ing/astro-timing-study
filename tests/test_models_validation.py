@@ -78,3 +78,30 @@ def test_new_event_types():
     assert P.refine_category("Other", "Relationship : Meet a significant person") == "Relationship_Begin"
     assert P.refine_category("Other", "Work : Published/ Exhibited/ Released") == "Other"
     assert P.refine_category("Marriage", "Married") == "Marriage"
+
+
+class _JdFeaturizer(Mo.Featurizer):
+    name, n, dtype = "jd-test", 1, np.float64
+
+    def context(self, s):
+        return s["natal"][0]
+
+    def features(self, ctx, jd):
+        return np.array([jd + ctx])
+
+
+def test_matrix_cache_keys_every_input_and_returns_current_mask(tmp_path, monkeypatch):
+    s = {"name": "a", "category": "Marriage", "jds": [10.0, 20.0, 30.0], "mask": [True, True, True],
+         "natal": np.array([0.5]), "birth_jd": 0.0}
+    X1, M1 = Mo.matrix([s], cache=tmp_path, featurizer=_JdFeaturizer())
+    X2, M2 = Mo.matrix([{**s, "jds": [10.0, 21.0, 30.0]}], cache=tmp_path, featurizer=_JdFeaturizer())
+    assert X2[0, 1, 0] == 21.5                                      # a changed control date is not served stale
+    X3, _ = Mo.matrix([{**s, "natal": np.array([0.25])}], cache=tmp_path, featurizer=_JdFeaturizer())
+    assert X3[0, 0, 0] == 10.25                                     # nor a changed chart
+    _, M4 = Mo.matrix([{**s, "mask": [True, False, True]}], cache=tmp_path, featurizer=_JdFeaturizer())
+    assert M4.tolist() == [[True, False, True]]
+    monkeypatch.setenv("LILLY_KEY", "ptolemy")
+    Mo.matrix([s], cache=tmp_path, featurizer=_JdFeaturizer())
+    assert len(list(tmp_path.glob("X_*.npz"))) == 5                 # every variant got its own entry
+    X5, M5 = Mo.matrix([s], cache=tmp_path, featurizer=_JdFeaturizer())
+    assert (X5 == X1).all() and (M5 == M1).all()                    # and an unchanged input is a hit

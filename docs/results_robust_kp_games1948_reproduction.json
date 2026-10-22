@@ -1,0 +1,93 @@
+{
+ "timing_rules": 51,
+ "half": 1,
+ "n": 615,
+ "c_actual": 0.5201,
+ "c_actual_ci_two_way": [
+  0.499,
+  0.5412
+ ],
+ "c_actual_ci_iid": [
+  0.5035,
+  0.5396
+ ],
+ "c_actual_ci_pigeonhole": [
+  0.4862,
+  0.5559
+ ],
+ "c_mismatched": 0.4881,
+ "delta": {
+  "delta_c": 0.032,
+  "se_two_way": 0.01517,
+  "ci95": [
+   0.0022,
+   0.0617
+  ],
+  "ci_bonferroni": [
+   0.0022,
+   0.0617
+  ],
+  "ci95_iid": [
+   0.0045,
+   0.0591
+  ],
+  "ci95_pigeonhole": [
+   -0.0156,
+   0.0794
+  ],
+  "persons": 511,
+  "dates": 483
+ },
+ "placebo_delta": {
+  "delta_c": -0.0046,
+  "se_two_way": 0.017,
+  "ci95": [
+   -0.0379,
+   0.0287
+  ],
+  "ci_bonferroni": [
+   -0.0379,
+   0.0287
+  ],
+  "ci95_iid": [
+   -0.0398,
+   0.0293
+  ],
+  "ci95_pigeonhole": [
+   -0.0598,
+   0.053
+  ],
+  "persons": 400,
+  "dates": 386
+ },
+ "date_clusters": {
+  "days": 3,
+  "sets": 615,
+  "clusters": 483,
+  "largest": 18,
+  "sets_in_shared_clusters": 210
+ },
+ "checks": {
+  "beats_mismatched": true,
+  "above_chance": false,
+  "placebo_clean": true
+ },
+ "pigeonhole_agrees": false,
+ "reproduction": {
+  "published_file": "results_kp_modern_arrest_confirm_20261004_0621.json",
+  "published": {
+   "n": 615,
+   "c_actual": 0.5201,
+   "c_mismatched": 0.4881,
+   "delta_c": 0.032
+  },
+  "recomputed": {
+   "n": 615,
+   "c_actual": 0.5201,
+   "c_mismatched": 0.4881,
+   "delta_c": 0.032
+  },
+  "matches": true
+ },
+ "confirmed_two_way": false
+}

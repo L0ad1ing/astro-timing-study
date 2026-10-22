@@ -70,3 +70,10 @@ def test_describe_and_bh():
     assert E.describe(((1, "<=", 0.1),), names) == "Mars speed ratio <= 0.1"
     q = E.bh(np.array([0.001, 0.04, 0.03, 0.5]))
     assert np.allclose(q, [0.004, 0.0533, 0.0533, 0.5], atol=1e-3)
+
+
+def test_bh_ignores_nan_p():
+    q = E.bh(np.array([0.001, np.nan, 0.04, 0.03, 0.5]))
+    assert np.isnan(q[1])
+    assert np.allclose(q[[0, 2, 3, 4]], [0.004, 0.0533, 0.0533, 0.5], atol=1e-3)
+    assert np.isnan(E.bh(np.array([np.nan]))).all() and len(E.bh(np.array([]))) == 0

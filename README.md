@@ -10,9 +10,10 @@ books (BPHS, Phaladeepika, Saravali, the KP Readers and later KP books, Vettius 
 encoded in full, about 9,700 cited rules, and tested the same way (section 4b).
 
 **The answer, in one line:** once the test was airtight, almost nothing did better than chance. Not a single
-technique, not combinations of techniques, not the machine. The one exception so far is small and narrow: a set of
-later Krishnamurti Paddhati (KP) rules for arrests passed a pre-registered check on held-back data at C = 0.52
-(section 4b); it needs an independent dataset before it means much. Twice, something looked like a real signal; both times it turned
+technique, not combinations of techniques, not the machine. The closest call was a set of later Krishnamurti
+Paddhati (KP) rules for arrests, which passed a pre-registered check on held-back data at C = 0.52 but no longer
+passes once the intervals allow for people and dates that recur in the data (section 4b; correction below). It is a
+lead for an independent dataset at most. Twice, something looked like a real signal; both times it turned
 out to be a quirk of the data, and both are explained below because they are the most useful part of the study.
 
 > **Correction (2026-10-04).** An earlier version of this README reported a small within-person signal of
@@ -23,6 +24,23 @@ out to be a quirk of the data, and both are explained below because they are the
 > event month, the same 706-feature model scores **0.472–0.510** across 11 event types, and the version given a
 > random other person's chart scores the same (0.487–0.523). There is no within-person signal left to explain.
 > Later pre-registered tests, summarised in section 4b, are also null.
+
+> **Correction (2026-10-22): robustness re-analysis.** A code review on 2026-10-19 found two problems, and a
+> re-analysis was pre-registered before running (`docs/prereg_robustness_reanalysis.md`; results in
+> `docs/results_robust_reanalysis.md`).
+> 1. **The KP arrest "pass" does not survive clustered intervals.** Its intervals treated every case as independent,
+>    but one person can have several arrests and co-defendants share dates. With intervals clustered by person and by
+>    event date, C is 0.520 [0.499, 0.541]: the lower bound is no longer above 0.5, so the result is **not
+>    confirmed** and is downgraded to suggestive. (dC against a wrong chart stays +0.032 [+0.002, +0.062].)
+> 2. **Folds grouped by person and event month leak in reverse.** Control dates sit on the same calendar day in other
+>    years, so one set's event date can be another set's control in a different fold; a model that recognises a date
+>    then calls a validation event a control, pushing C *below* 0.5. With no signal at all (a null with the event date
+>    moved at random) these folds give 0.39-0.49 in every event type (below 0.48 in 11 of 12). Numbers quoted under that scheme (the
+>    706-feature model's 0.472-0.510 above, the "leak blocked" column in Experiment 5) are therefore biased low; they
+>    are not evidence of an anti-signal. A leak-free scheme (calendar-month folds with a 15-day gap between training
+>    and validation dates) gives a null of about 0.5 and finds no event type where the geometry model beats age.
+>    Comparisons inside one scheme (real vs wrong chart, model vs age) share the bias, so none of the null conclusions
+>    reverses. The rule-engine tests fit no model and are unaffected.
 
 ---
 
@@ -223,6 +241,10 @@ Every parameter came out the same on wedding dates and ordinary dates. Models bu
 | Trial | 0.611 | 0.473 | 0.499 |
 | Death of relative | 0.573 | 0.440 | 0.492 |
 
+The "leak blocked" column used folds grouped by person and event month, which a later re-analysis showed are biased
+below 0.5 (see the 2026-10-22 correction at the top); with leak-free calendar-month folds the geometry model beat
+age in no event type.
+
 The other half of the data told the same story. The gain over age was +0.15 to +0.30 for events in months the model
 had seen during training, and −0.10 to −0.01 for months it hadn't.
 
@@ -252,8 +274,9 @@ had seen during training, and −0.10 to −0.01 for months it hadn't.
 
 ## 4b. Later pre-registered tests (2026-10-02 to 2026-10-05)
 
-These were run after the first release, each pre-registered before running, with the leak-proof design (folds grouped
-by person and month where a model is fitted; event dates against the same person's other dates; a random other
+These were run after the first release, each pre-registered before running, with the design then believed leak-proof
+(folds grouped by person and month where a model is fitted, a scheme later found to bias C downward: see the
+2026-10-22 correction at the top; event dates against the same person's other dates; a random other
 person's chart as the null).
 
 - **Planetary strength and dignity.** 613 features (dignity in D1/D9 with compound friendship, Shadbala and its
@@ -277,7 +300,7 @@ person's chart as the null).
   | Phaladeepika | 0 | 0 in its favour, 2 against |
   | BPHS + Phaladeepika | 0 | 0 |
   | KP Readers (core, then full read) | 0, 0 | 0, 0 |
-  | Later KP books | 0 (arrest: failed on half 0, then passed on half 1 — see below) | 0 |
+  | Later KP books | 0 (arrest: failed on half 0, passed on half 1, not confirmed with clustered intervals — see below) | 0 |
   | Saravali (vol. I, then complete) | 0, 0 | 0, 0 |
   | BPHS + Phaladeepika + KP Readers together | 0 | 0 |
   | Valens | 0 | 0 |
@@ -291,7 +314,11 @@ person's chart as the null).
   ([+0.003, +0.059]), but on held-back dates that never occur in the first half the interval touches zero
   (+0.030 [−0.001, +0.063]). It is carried by two "12th-house" dasha-period rules (imprisonment). It is one result
   among several dozen rule-set × event tests, sits at the edge of every interval, and both halves of the data are now
-  used, so it should be treated as a lead for an independent dataset, not as a finding. Per-rule results went the
+  used, so it should be treated as a lead for an independent dataset, not as a finding. **Update 2026-10-22:** the
+  pre-registered robustness re-analysis recomputed the intervals clustered by person and by event date (two-way).
+  C becomes 0.520 [0.499, 0.541], below the pass bar of a lower bound above 0.5, so the half-1 check is **not
+  confirmed** under clustered inference (dC +0.032 [+0.002, +0.062], placebo clean). See
+  `docs/results_robust_reanalysis.md`. Per-rule results went the
   books' way about as often as against them (for BPHS, 143 for and 143 against at p < .05; for the complete Saravali,
   13 for and 7 against out of 545). Saravali's closest type was illness (dC +0.054, Bonferroni interval
   [−0.041, +0.142]). Valens: death dC −0.001 [−0.011, +0.011]; 25 rules for and 31 against at p < .05. Lilly: death
@@ -392,7 +419,14 @@ That's a different claim, and it isn't about prediction.
 **Wasn't there a 0.53–0.55 signal?**
 No. That figure was withdrawn on 2026-10-04. It came from cross-validation folds grouped only by person, and many
 events share exact dates with other people's events, so the model could recognise dates it had trained on. With folds
-grouped by person and month the same model scores 0.47–0.51, no better than with a wrong chart.
+grouped by person and month the same model scores 0.47–0.51, no better than with a wrong chart. (Those folds turned
+out to push scores slightly below 0.5; see the 2026-10-22 correction. The wrong-chart comparison shares that bias.)
+
+**Didn't the KP arrest rules pass?**
+They passed a pre-registered check on held-back data with ordinary bootstrap intervals. Many arrests share people
+and dates, so the intervals were too narrow. With intervals clustered by person and date (pre-registered on
+2026-10-19, run on 2026-10-22) the lower bound for C is 0.499, so it no longer passes. It is a lead for an
+independent dataset, not a finding.
 
 **Why not use ordinary people's data?**
 There is no large public dataset of ordinary people's birth times with dated life events. Astro-Databank is the
@@ -445,6 +479,7 @@ tests/                        unit tests on synthetic data and public example ch
 | KP checks on the held-back half | `prereg_kp_modern_arrest_confirm.md`, `prereg_kp_relative_confirm.md` | `confirm_kp_*.py`, `diag_kp_modern_arrest.py` | `results_kp_*.json` |
 | Every rule, every check | `prereg_full_programme.md` | `run_programme.sh`, `run_natal.py` | `results_engine_*_{AA,halfyear,window1,ptolemy}_*.json`, `results_natal_*.json` |
 | Book-free search | `prereg_discovery_v3.md` | `run_discovery_v3.py` | `results_discovery_v3_*.json`, `discovery_v3_candidates.json` |
+| Robustness re-analysis | `prereg_robustness_reanalysis.md` | `reanalyse_robust.py`, `reanalyse_robust_kp_games1948.py` | `results_robust_*.json`; write-up `results_robust_reanalysis.md`; known-stale files `stale_results.md` |
 
 **Running it:**
 1. Install the dependencies (Python 3.11+): `pip install -r requirements.txt`

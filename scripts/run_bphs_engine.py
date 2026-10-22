@@ -122,22 +122,49 @@ def load(half: int) -> list[dict]:
     return sets
 
 
-def compute(half: int, workers: int, limit: int = 0, sources=("BPHS",)) -> tuple[list[dict], list[dict]]:
+def cache_key(sets: list[dict], sources, distinct_donors: bool = False) -> str:
+    """Everything phase 1's output depends on (review 2026-10-19; the old key held only rule id/when/predicts and
+    each set's name, type and event JD, so a changed rule weight or scale, yogas.jsonl, engine code, control date,
+    mask, chart or LILLY_* / ASTRO_* variable was read from a stale cache - docs/stale_results.md): every field of
+    every set in order (which also fixes the donors), the full JSON of the selected rules, yogas.jsonl, the source
+    of src/rules/*.py, the relevant environment variables and the donor rule."""
+    rules_all, yogas = E.load_rules()
+    rules_now = [r for r in rules_all if r["kind"] == "timing" and _src_ok(r, sources)]
+    code = sorted((ROOT / "src" / "rules").glob("*.py"))
+    return hashlib.sha256(json.dumps(
+        {"sets": Mo.sets_fingerprint(sets), "rules": rules_now, "yogas": yogas, "code": Mo.source_fingerprint(code),
+         "env": Mo.env_fingerprint(), "sources": list(sources), "distinct_donors": distinct_donors},
+        sort_keys=True, default=str).encode()).hexdigest()
+
+
+def draw_donors(sets: list[dict], distinct: bool = False) -> np.ndarray:
+    """Mismatched-chart donor per set (seed 7). distinct=False is the published draw, in which a set can draw
+    another set of the SAME person (its own chart: the 'mismatch' is then no mismatch, which dilutes the
+    actual-vs-mismatched contrast towards zero; about 1 draw in len(sets)/sets-per-person). distinct=True
+    redraws those, for new analyses only."""
+    rng = np.random.default_rng(7)
+    donors = rng.integers(0, len(sets), len(sets))
+    if distinct and len({s["name"] for s in sets}) > 1:
+        for i, s in enumerate(sets):
+            while sets[donors[i]]["name"] == s["name"]:
+                donors[i] = rng.integers(0, len(sets))
+    return donors
+
+
+def compute(half: int, workers: int, limit: int = 0, sources=("BPHS",),
+            distinct_donors: bool = False) -> tuple[list[dict], list[dict]]:
     tag = ("" if tuple(sources) == ("BPHS",) else "_" + "+".join(sources)) + os.environ.get("ASTRO_RUN_TAG", "")
-    path = ROOT / "data" / "cache" / f"bphs_engine_half{half}{tag}{f'_limit{limit}' if limit else ''}.pkl"
+    path = ROOT / "data" / "cache" / (f"bphs_engine_half{half}{tag}{f'_limit{limit}' if limit else ''}"
+                                      f"{'_distinct' if distinct_donors else ''}.pkl")
     sets = load(half)
     if limit:
         sets = [s for i, s in enumerate(sets) if i % max(1, len(sets) // limit) == 0][:limit]
-    from src.rules import engine as _E                # the key also fingerprints the rule set, so a rebuilt book is never read from a stale cache
-    rules_now = [r for r in _E.load_rules()[0] if r["kind"] == "timing" and _src_ok(r, sources)]
-    fp = hashlib.sha256(json.dumps([(r["id"], r["when"], r["predicts"]) for r in rules_now], sort_keys=True, default=str).encode()).hexdigest()
-    key = [fp] + [(s["name"], s["category"], s["jds"][0]) for s in sets]
+    key = cache_key(sets, sources, distinct_donors)
     if path.exists():
         z = pickle.loads(path.read_bytes())
         if z["key"] == key:
             return sets, z["fired"]
-    rng = np.random.default_rng(7)
-    donors = rng.integers(0, len(sets), len(sets))
+    donors = draw_donors(sets, distinct_donors)
     jobs = [(s, {k: sets[d][k] for k in ("natal", "birth_jd", "lat", "lon")}) for s, d in zip(sets, donors)]
     t, fired = time.time(), []
     with Pool(workers, initializer=_init, initargs=(tuple(sources),)) as pool:
@@ -316,6 +343,13 @@ def analyse(sets, fired, rules, report_types=TYPES, n_tests=len(TYPES)):
     return out
 
 
+def by_rating(sets, fired, ratings: str):
+    """The sets (and their phase-1 records) whose Rodden rating is in the comma list `ratings`."""
+    keep_r = set(ratings.split(","))
+    idx = [i for i, s in enumerate(sets) if str(s.get("rating") or "").strip() in keep_r]
+    return [sets[i] for i in idx], [fired[i] for i in idx]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--workers", type=int, default=14)
@@ -335,10 +369,8 @@ def main() -> None:
 
     sets, fired = compute(0, args.workers, args.limit, sources)
     if args.ratings:
-        keep_r = set(args.ratings.split(","))
-        idx = [i for i, s in enumerate(sets) if str(s.get("rating") or "").strip() in keep_r]
-        sets, fired = [sets[i] for i in idx], [fired[i] for i in idx]
-        report["ratings"] = sorted(keep_r)
+        sets, fired = by_rating(sets, fired, args.ratings)
+        report["ratings"] = sorted(set(args.ratings.split(",")))
     report["phase1_seconds"] = round(time.time() - t0)
     report["sets_half0"] = len(sets)
     print(f"phase 1 done: {len(sets)} sets in {time.time() - t0:.0f}s", flush=True)
@@ -376,6 +408,11 @@ def main() -> None:
     report["confirmation"] = {}
     if passes and not args.limit:
         sets1, fired1 = compute(1, args.workers, 0, sources)
+        # --ratings now applies to the confirmation half too (review 2026-10-19). Before, half 1 used every rating,
+        # so a ratings-restricted PASS was "confirmed" on a different population. No published run is affected:
+        # every --ratings result (results_engine_*_AA_*.json) has an empty confirmation.
+        if args.ratings:
+            sets1, fired1 = by_rating(sets1, fired1, args.ratings)
         conf = analyse(sets1, fired1, rules, passes, 1)
         for t in passes:
             w = conf[t].get("weighted")

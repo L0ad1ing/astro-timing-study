@@ -36,6 +36,10 @@ def month(jd: float) -> str:
 
 
 def grouped_folds(cs: list[dict], k: int = 5) -> np.ndarray:
+    # BIASED (review 2026-10-19): groups by EVENT month only, so a date that is one set's event can be another
+    # set's control in another fold; a model that knows a date's sky then ranks validation events low (C < 0.5
+    # with no signal). Kept unchanged so published numbers reproduce; use src.robust.month_groups /
+    # month_cv_scores for new work (docs/prereg_robustness_reanalysis.md).
     parent = list(range(len(cs)))
 
     def find(i):

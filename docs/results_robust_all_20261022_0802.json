@@ -1,0 +1,1380 @@
+{
+  "run_at": "2026-10-22T12:02:48.878615+00:00",
+  "prereg": "docs/prereg_robustness_reanalysis.md",
+  "month_groups": 3,
+  "buffer_days": 7,
+  "cluster_days": 3,
+  "null_reps": 3,
+  "harmonic": {
+    "Death": {
+      "sets": 3000,
+      "month_cv": {
+        "dropped_spanning_groups": 74,
+        "dropped_buffer": 1391,
+        "fold_sizes": [
+          523,
+          521,
+          491
+        ],
+        "shared_with_training": {
+          "persons": 0,
+          "dates": 0,
+          "year_months": 0
+        },
+        "min_train_val_days": 15
+      },
+      "date_clusters": {
+        "days": 3,
+        "sets": 3000,
+        "clusters": 2360,
+        "largest": 6,
+        "sets_in_shared_clusters": 1108
+      },
+      "event_month_folds": {
+        "age_c": 0.9515,
+        "harmonic_c": 0.516,
+        "sky_c": 0.3138,
+        "sky_c_ci_two_way": [
+          0.2957,
+          0.332
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.4355,
+          "se_two_way": 0.01043,
+          "ci95": [
+            -0.456,
+            -0.4151
+          ],
+          "ci_bonferroni": [
+            -0.4654,
+            -0.4056
+          ],
+          "ci95_iid": [
+            -0.4546,
+            -0.4164
+          ],
+          "ci95_pigeonhole": [
+            -0.4703,
+            -0.4007
+          ],
+          "persons": 1534,
+          "dates": 1225
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.3766,
+            0.392,
+            0.3948
+          ],
+          "null_c_mean": 0.3878
+        }
+      },
+      "calendar_month_cv": {
+        "age_c": 0.8546,
+        "harmonic_c": 0.5603,
+        "sky_c": 0.5371,
+        "sky_c_ci_two_way": [
+          0.5148,
+          0.5595
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.2944,
+          "se_two_way": 0.01216,
+          "ci95": [
+            -0.3182,
+            -0.2705
+          ],
+          "ci_bonferroni": [
+            -0.3292,
+            -0.2595
+          ],
+          "ci95_iid": [
+            -0.3166,
+            -0.272
+          ],
+          "ci95_pigeonhole": [
+            -0.3347,
+            -0.2531
+          ],
+          "persons": 1534,
+          "dates": 1225
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.4746,
+            0.5078,
+            0.5063
+          ],
+          "null_c_mean": 0.4962
+        }
+      },
+      "seconds": 158
+    },
+    "Marriage": {
+      "sets": 3663,
+      "month_cv": {
+        "dropped_spanning_groups": 76,
+        "dropped_buffer": 1650,
+        "fold_sizes": [
+          706,
+          630,
+          601
+        ],
+        "shared_with_training": {
+          "persons": 0,
+          "dates": 0,
+          "year_months": 0
+        },
+        "min_train_val_days": 15
+      },
+      "date_clusters": {
+        "days": 3,
+        "sets": 3663,
+        "clusters": 2721,
+        "largest": 7,
+        "sets_in_shared_clusters": 1643
+      },
+      "event_month_folds": {
+        "age_c": 0.5408,
+        "harmonic_c": 0.4169,
+        "sky_c": 0.3284,
+        "sky_c_ci_two_way": [
+          0.3091,
+          0.3477
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.1239,
+          "se_two_way": 0.01404,
+          "ci95": [
+            -0.1514,
+            -0.0964
+          ],
+          "ci_bonferroni": [
+            -0.1641,
+            -0.0836
+          ],
+          "ci95_iid": [
+            -0.1501,
+            -0.0982
+          ],
+          "ci95_pigeonhole": [
+            -0.1702,
+            -0.079
+          ],
+          "persons": 1848,
+          "dates": 1467
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.4141,
+            0.4,
+            0.4008
+          ],
+          "null_c_mean": 0.405
+        }
+      },
+      "calendar_month_cv": {
+        "age_c": 0.5469,
+        "harmonic_c": 0.4947,
+        "sky_c": 0.4881,
+        "sky_c_ci_two_way": [
+          0.4676,
+          0.5086
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.0522,
+          "se_two_way": 0.01344,
+          "ci95": [
+            -0.0785,
+            -0.0258
+          ],
+          "ci_bonferroni": [
+            -0.0907,
+            -0.0137
+          ],
+          "ci95_iid": [
+            -0.0762,
+            -0.0277
+          ],
+          "ci95_pigeonhole": [
+            -0.097,
+            -0.008
+          ],
+          "persons": 1848,
+          "dates": 1467
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.4999,
+            0.498,
+            0.4938
+          ],
+          "null_c_mean": 0.4972
+        }
+      },
+      "seconds": 259
+    },
+    "Death_of_relative": {
+      "sets": 1751,
+      "month_cv": {
+        "dropped_spanning_groups": 35,
+        "dropped_buffer": 801,
+        "fold_sizes": [
+          306,
+          314,
+          295
+        ],
+        "shared_with_training": {
+          "persons": 0,
+          "dates": 0,
+          "year_months": 0
+        },
+        "min_train_val_days": 15
+      },
+      "date_clusters": {
+        "days": 3,
+        "sets": 1751,
+        "clusters": 1338,
+        "largest": 8,
+        "sets_in_shared_clusters": 710
+      },
+      "event_month_folds": {
+        "age_c": 0.4929,
+        "harmonic_c": 0.4135,
+        "sky_c": 0.3697,
+        "sky_c_ci_two_way": [
+          0.3388,
+          0.4005
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.0794,
+          "se_two_way": 0.02147,
+          "ci95": [
+            -0.1215,
+            -0.0373
+          ],
+          "ci_bonferroni": [
+            -0.1409,
+            -0.0179
+          ],
+          "ci95_iid": [
+            -0.1168,
+            -0.0443
+          ],
+          "ci95_pigeonhole": [
+            -0.1474,
+            -0.0111
+          ],
+          "persons": 791,
+          "dates": 704
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.4406,
+            0.4282,
+            0.4496
+          ],
+          "null_c_mean": 0.4395
+        }
+      },
+      "calendar_month_cv": {
+        "age_c": 0.4832,
+        "harmonic_c": 0.5032,
+        "sky_c": 0.4804,
+        "sky_c_ci_two_way": [
+          0.4465,
+          0.5143
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": 0.02,
+          "se_two_way": 0.0187,
+          "ci95": [
+            -0.0166,
+            0.0567
+          ],
+          "ci_bonferroni": [
+            -0.0336,
+            0.0736
+          ],
+          "ci95_iid": [
+            -0.014,
+            0.0533
+          ],
+          "ci95_pigeonhole": [
+            -0.0398,
+            0.0766
+          ],
+          "persons": 791,
+          "dates": 704
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.5051,
+            0.4807,
+            0.4823
+          ],
+          "null_c_mean": 0.4894
+        }
+      },
+      "seconds": 121
+    },
+    "Prize": {
+      "sets": 472,
+      "month_cv": {
+        "dropped_spanning_groups": 7,
+        "dropped_buffer": 227,
+        "fold_sizes": [
+          84,
+          93,
+          61
+        ],
+        "shared_with_training": {
+          "persons": 0,
+          "dates": 0,
+          "year_months": 0
+        },
+        "min_train_val_days": 16
+      },
+      "date_clusters": {
+        "days": 3,
+        "sets": 472,
+        "clusters": 381,
+        "largest": 6,
+        "sets_in_shared_clusters": 159
+      },
+      "event_month_folds": {
+        "age_c": 0.4956,
+        "harmonic_c": 0.465,
+        "sky_c": 0.4454,
+        "sky_c_ci_two_way": [
+          0.3866,
+          0.5042
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.0306,
+          "se_two_way": 0.03626,
+          "ci95": [
+            -0.1017,
+            0.0404
+          ],
+          "ci_bonferroni": [
+            -0.1345,
+            0.0733
+          ],
+          "ci95_iid": [
+            -0.0965,
+            0.0354
+          ],
+          "ci95_pigeonhole": [
+            -0.1456,
+            0.0849
+          ],
+          "persons": 238,
+          "dates": 193
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.4748,
+            0.4534,
+            0.4923
+          ],
+          "null_c_mean": 0.4735
+        }
+      },
+      "calendar_month_cv": {
+        "age_c": 0.5333,
+        "harmonic_c": 0.4254,
+        "sky_c": 0.4384,
+        "sky_c_ci_two_way": [
+          0.3774,
+          0.4993
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.1078,
+          "se_two_way": 0.03153,
+          "ci95": [
+            -0.1696,
+            -0.046
+          ],
+          "ci_bonferroni": [
+            -0.1982,
+            -0.0175
+          ],
+          "ci95_iid": [
+            -0.1674,
+            -0.0516
+          ],
+          "ci95_pigeonhole": [
+            -0.2065,
+            -0.0098
+          ],
+          "persons": 238,
+          "dates": 193
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.5081,
+            0.4804,
+            0.5354
+          ],
+          "null_c_mean": 0.5079
+        }
+      },
+      "seconds": 32
+    },
+    "Arrest": {
+      "sets": 620,
+      "month_cv": {
+        "dropped_spanning_groups": 9,
+        "dropped_buffer": 295,
+        "fold_sizes": [
+          110,
+          116,
+          90
+        ],
+        "shared_with_training": {
+          "persons": 0,
+          "dates": 0,
+          "year_months": 0
+        },
+        "min_train_val_days": 15
+      },
+      "date_clusters": {
+        "days": 3,
+        "sets": 620,
+        "clusters": 487,
+        "largest": 19,
+        "sets_in_shared_clusters": 215
+      },
+      "event_month_folds": {
+        "age_c": 0.4917,
+        "harmonic_c": 0.4768,
+        "sky_c": 0.4132,
+        "sky_c_ci_two_way": [
+          0.3613,
+          0.4652
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.0149,
+          "se_two_way": 0.03538,
+          "ci95": [
+            -0.0842,
+            0.0544
+          ],
+          "ci_bonferroni": [
+            -0.1163,
+            0.0865
+          ],
+          "ci95_iid": [
+            -0.0746,
+            0.0461
+          ],
+          "ci95_pigeonhole": [
+            -0.1243,
+            0.093
+          ],
+          "persons": 293,
+          "dates": 257
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.4499,
+            0.4626,
+            0.4689
+          ],
+          "null_c_mean": 0.4604
+        }
+      },
+      "calendar_month_cv": {
+        "age_c": 0.4901,
+        "harmonic_c": 0.5129,
+        "sky_c": 0.5021,
+        "sky_c_ci_two_way": [
+          0.4492,
+          0.555
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": 0.0228,
+          "se_two_way": 0.02865,
+          "ci95": [
+            -0.0333,
+            0.079
+          ],
+          "ci_bonferroni": [
+            -0.0593,
+            0.1049
+          ],
+          "ci95_iid": [
+            -0.0316,
+            0.0748
+          ],
+          "ci95_pigeonhole": [
+            -0.07,
+            0.1152
+          ],
+          "persons": 293,
+          "dates": 257
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.5556,
+            0.4921,
+            0.5258
+          ],
+          "null_c_mean": 0.5245
+        }
+      },
+      "seconds": 39
+    },
+    "Career_Peak": {
+      "sets": 608,
+      "month_cv": {
+        "dropped_spanning_groups": 15,
+        "dropped_buffer": 274,
+        "fold_sizes": [
+          102,
+          116,
+          101
+        ],
+        "shared_with_training": {
+          "persons": 0,
+          "dates": 0,
+          "year_months": 0
+        },
+        "min_train_val_days": 16
+      },
+      "date_clusters": {
+        "days": 3,
+        "sets": 608,
+        "clusters": 496,
+        "largest": 13,
+        "sets_in_shared_clusters": 184
+      },
+      "event_month_folds": {
+        "age_c": 0.4999,
+        "harmonic_c": 0.5191,
+        "sky_c": 0.4595,
+        "sky_c_ci_two_way": [
+          0.4101,
+          0.509
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": 0.0192,
+          "se_two_way": 0.03079,
+          "ci95": [
+            -0.0411,
+            0.0795
+          ],
+          "ci_bonferroni": [
+            -0.069,
+            0.1074
+          ],
+          "ci95_iid": [
+            -0.0383,
+            0.0765
+          ],
+          "ci95_pigeonhole": [
+            -0.0885,
+            0.1183
+          ],
+          "persons": 312,
+          "dates": 254
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.4347,
+            0.436,
+            0.4875
+          ],
+          "null_c_mean": 0.4527
+        }
+      },
+      "calendar_month_cv": {
+        "age_c": 0.4783,
+        "harmonic_c": 0.5436,
+        "sky_c": 0.4804,
+        "sky_c_ci_two_way": [
+          0.4262,
+          0.5347
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": 0.0653,
+          "se_two_way": 0.03059,
+          "ci95": [
+            0.0054,
+            0.1253
+          ],
+          "ci_bonferroni": [
+            -0.0223,
+            0.1529
+          ],
+          "ci95_iid": [
+            0.0099,
+            0.1186
+          ],
+          "ci95_pigeonhole": [
+            -0.0315,
+            0.1585
+          ],
+          "persons": 312,
+          "dates": 254
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.5384,
+            0.46,
+            0.517
+          ],
+          "null_c_mean": 0.5051
+        }
+      },
+      "seconds": 40
+    },
+    "Job_Start": {
+      "sets": 541,
+      "month_cv": {
+        "dropped_spanning_groups": 14,
+        "dropped_buffer": 285,
+        "fold_sizes": [
+          88,
+          84,
+          70
+        ],
+        "shared_with_training": {
+          "persons": 0,
+          "dates": 0,
+          "year_months": 0
+        },
+        "min_train_val_days": 16
+      },
+      "date_clusters": {
+        "days": 3,
+        "sets": 541,
+        "clusters": 469,
+        "largest": 5,
+        "sets_in_shared_clusters": 130
+      },
+      "event_month_folds": {
+        "age_c": 0.5143,
+        "harmonic_c": 0.4384,
+        "sky_c": 0.4576,
+        "sky_c_ci_two_way": [
+          0.4032,
+          0.5121
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.0759,
+          "se_two_way": 0.03986,
+          "ci95": [
+            -0.1541,
+            0.0022
+          ],
+          "ci_bonferroni": [
+            -0.1901,
+            0.0383
+          ],
+          "ci95_iid": [
+            -0.1424,
+            -0.0079
+          ],
+          "ci95_pigeonhole": [
+            -0.2,
+            0.047
+          ],
+          "persons": 237,
+          "dates": 207
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.4597,
+            0.4838,
+            0.4835
+          ],
+          "null_c_mean": 0.4757
+        }
+      },
+      "calendar_month_cv": {
+        "age_c": 0.5014,
+        "harmonic_c": 0.468,
+        "sky_c": 0.5152,
+        "sky_c_ci_two_way": [
+          0.4606,
+          0.5697
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.0334,
+          "se_two_way": 0.03048,
+          "ci95": [
+            -0.0931,
+            0.0263
+          ],
+          "ci_bonferroni": [
+            -0.1207,
+            0.0539
+          ],
+          "ci95_iid": [
+            -0.0894,
+            0.0178
+          ],
+          "ci95_pigeonhole": [
+            -0.1268,
+            0.0622
+          ],
+          "persons": 237,
+          "dates": 207
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.5183,
+            0.5348,
+            0.5362
+          ],
+          "null_c_mean": 0.5297
+        }
+      },
+      "seconds": 35
+    },
+    "Divorce": {
+      "sets": 371,
+      "month_cv": {
+        "dropped_spanning_groups": 8,
+        "dropped_buffer": 168,
+        "fold_sizes": [
+          73,
+          61,
+          61
+        ],
+        "shared_with_training": {
+          "persons": 0,
+          "dates": 0,
+          "year_months": 0
+        },
+        "min_train_val_days": 15
+      },
+      "date_clusters": {
+        "days": 3,
+        "sets": 371,
+        "clusters": 317,
+        "largest": 4,
+        "sets_in_shared_clusters": 98
+      },
+      "event_month_folds": {
+        "age_c": 0.4647,
+        "harmonic_c": 0.5261,
+        "sky_c": 0.5453,
+        "sky_c_ci_two_way": [
+          0.4783,
+          0.6123
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": 0.0613,
+          "se_two_way": 0.04129,
+          "ci95": [
+            -0.0196,
+            0.1423
+          ],
+          "ci_bonferroni": [
+            -0.057,
+            0.1796
+          ],
+          "ci95_iid": [
+            -0.0158,
+            0.1389
+          ],
+          "ci95_pigeonhole": [
+            -0.0703,
+            0.2017
+          ],
+          "persons": 188,
+          "dates": 170
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.4739,
+            0.4671,
+            0.4342
+          ],
+          "null_c_mean": 0.4584
+        }
+      },
+      "calendar_month_cv": {
+        "age_c": 0.5382,
+        "harmonic_c": 0.441,
+        "sky_c": 0.5085,
+        "sky_c_ci_two_way": [
+          0.4429,
+          0.5742
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.0972,
+          "se_two_way": 0.03614,
+          "ci95": [
+            -0.1681,
+            -0.0264
+          ],
+          "ci_bonferroni": [
+            -0.2008,
+            0.0063
+          ],
+          "ci95_iid": [
+            -0.1628,
+            -0.0327
+          ],
+          "ci95_pigeonhole": [
+            -0.2133,
+            0.0235
+          ],
+          "persons": 188,
+          "dates": 170
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.5085,
+            0.4915,
+            0.4855
+          ],
+          "null_c_mean": 0.4952
+        }
+      },
+      "seconds": 24
+    },
+    "Job_End": {
+      "sets": 320,
+      "month_cv": {
+        "dropped_spanning_groups": 14,
+        "dropped_buffer": 159,
+        "fold_sizes": [
+          54,
+          43,
+          50
+        ],
+        "shared_with_training": {
+          "persons": 0,
+          "dates": 0,
+          "year_months": 0
+        },
+        "min_train_val_days": 16
+      },
+      "date_clusters": {
+        "days": 3,
+        "sets": 320,
+        "clusters": 286,
+        "largest": 3,
+        "sets_in_shared_clusters": 65
+      },
+      "event_month_folds": {
+        "age_c": 0.4632,
+        "harmonic_c": 0.4541,
+        "sky_c": 0.4393,
+        "sky_c_ci_two_way": [
+          0.3719,
+          0.5068
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.0091,
+          "se_two_way": 0.04189,
+          "ci95": [
+            -0.0912,
+            0.073
+          ],
+          "ci_bonferroni": [
+            -0.1291,
+            0.111
+          ],
+          "ci95_iid": [
+            -0.0822,
+            0.0661
+          ],
+          "ci95_pigeonhole": [
+            -0.1376,
+            0.1221
+          ],
+          "persons": 145,
+          "dates": 132
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.5181,
+            0.4195,
+            0.47
+          ],
+          "null_c_mean": 0.4692
+        }
+      },
+      "calendar_month_cv": {
+        "age_c": 0.4986,
+        "harmonic_c": 0.5454,
+        "sky_c": 0.5385,
+        "sky_c_ci_two_way": [
+          0.4642,
+          0.6129
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": 0.0468,
+          "se_two_way": 0.03609,
+          "ci95": [
+            -0.024,
+            0.1175
+          ],
+          "ci_bonferroni": [
+            -0.0566,
+            0.1502
+          ],
+          "ci95_iid": [
+            -0.0213,
+            0.1148
+          ],
+          "ci95_pigeonhole": [
+            -0.0745,
+            0.1618
+          ],
+          "persons": 145,
+          "dates": 132
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.5913,
+            0.4926,
+            0.5414
+          ],
+          "null_c_mean": 0.5418
+        }
+      },
+      "seconds": 21
+    },
+    "Trial": {
+      "sets": 293,
+      "month_cv": {
+        "dropped_spanning_groups": 2,
+        "dropped_buffer": 148,
+        "fold_sizes": [
+          58,
+          51,
+          34
+        ],
+        "shared_with_training": {
+          "persons": 0,
+          "dates": 0,
+          "year_months": 0
+        },
+        "min_train_val_days": 16
+      },
+      "date_clusters": {
+        "days": 3,
+        "sets": 293,
+        "clusters": 248,
+        "largest": 8,
+        "sets_in_shared_clusters": 78
+      },
+      "event_month_folds": {
+        "age_c": 0.4802,
+        "harmonic_c": 0.451,
+        "sky_c": 0.3922,
+        "sky_c_ci_two_way": [
+          0.3226,
+          0.4618
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.0291,
+          "se_two_way": 0.04654,
+          "ci95": [
+            -0.1203,
+            0.0621
+          ],
+          "ci_bonferroni": [
+            -0.1625,
+            0.1042
+          ],
+          "ci95_iid": [
+            -0.1119,
+            0.0519
+          ],
+          "ci95_pigeonhole": [
+            -0.178,
+            0.1097
+          ],
+          "persons": 143,
+          "dates": 125
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.4318,
+            0.4336,
+            0.5606
+          ],
+          "null_c_mean": 0.4753
+        }
+      },
+      "calendar_month_cv": {
+        "age_c": 0.4991,
+        "harmonic_c": 0.5035,
+        "sky_c": 0.5169,
+        "sky_c_ci_two_way": [
+          0.4445,
+          0.5893
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": 0.0044,
+          "se_two_way": 0.03524,
+          "ci95": [
+            -0.0647,
+            0.0734
+          ],
+          "ci_bonferroni": [
+            -0.0966,
+            0.1053
+          ],
+          "ci95_iid": [
+            -0.0638,
+            0.0714
+          ],
+          "ci95_pigeonhole": [
+            -0.1053,
+            0.1215
+          ],
+          "persons": 143,
+          "dates": 125
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.5163,
+            0.5635,
+            0.5449
+          ],
+          "null_c_mean": 0.5416
+        }
+      },
+      "seconds": 17
+    },
+    "Illness": {
+      "sets": 273,
+      "month_cv": {
+        "dropped_spanning_groups": 7,
+        "dropped_buffer": 131,
+        "fold_sizes": [
+          52,
+          41,
+          42
+        ],
+        "shared_with_training": {
+          "persons": 0,
+          "dates": 0,
+          "year_months": 0
+        },
+        "min_train_val_days": 17
+      },
+      "date_clusters": {
+        "days": 3,
+        "sets": 273,
+        "clusters": 249,
+        "largest": 3,
+        "sets_in_shared_clusters": 47
+      },
+      "event_month_folds": {
+        "age_c": 0.5343,
+        "harmonic_c": 0.4988,
+        "sky_c": 0.4852,
+        "sky_c_ci_two_way": [
+          0.4136,
+          0.5567
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.0355,
+          "se_two_way": 0.05102,
+          "ci95": [
+            -0.1355,
+            0.0645
+          ],
+          "ci_bonferroni": [
+            -0.1817,
+            0.1107
+          ],
+          "ci95_iid": [
+            -0.1253,
+            0.059
+          ],
+          "ci95_pigeonhole": [
+            -0.1952,
+            0.1272
+          ],
+          "persons": 133,
+          "dates": 122
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.4716,
+            0.4809,
+            0.4833
+          ],
+          "null_c_mean": 0.4786
+        }
+      },
+      "calendar_month_cv": {
+        "age_c": 0.5093,
+        "harmonic_c": 0.4716,
+        "sky_c": 0.4744,
+        "sky_c_ci_two_way": [
+          0.4082,
+          0.5405
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.0377,
+          "se_two_way": 0.03868,
+          "ci95": [
+            -0.1135,
+            0.0382
+          ],
+          "ci_bonferroni": [
+            -0.1485,
+            0.0732
+          ],
+          "ci95_iid": [
+            -0.1046,
+            0.0293
+          ],
+          "ci95_pigeonhole": [
+            -0.1517,
+            0.0823
+          ],
+          "persons": 133,
+          "dates": 122
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.5373,
+            0.5213,
+            0.5537
+          ],
+          "null_c_mean": 0.5374
+        }
+      },
+      "seconds": 15
+    },
+    "Accident": {
+      "sets": 228,
+      "month_cv": {
+        "dropped_spanning_groups": 3,
+        "dropped_buffer": 104,
+        "fold_sizes": [
+          39,
+          47,
+          35
+        ],
+        "shared_with_training": {
+          "persons": 0,
+          "dates": 0,
+          "year_months": 0
+        },
+        "min_train_val_days": 15
+      },
+      "date_clusters": {
+        "days": 3,
+        "sets": 228,
+        "clusters": 206,
+        "largest": 5,
+        "sets_in_shared_clusters": 38
+      },
+      "event_month_folds": {
+        "age_c": 0.5437,
+        "harmonic_c": 0.4504,
+        "sky_c": 0.3843,
+        "sky_c_ci_two_way": [
+          0.3169,
+          0.4517
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.0933,
+          "se_two_way": 0.04299,
+          "ci95": [
+            -0.1776,
+            -0.0091
+          ],
+          "ci_bonferroni": [
+            -0.2165,
+            0.0299
+          ],
+          "ci95_iid": [
+            -0.1712,
+            -0.0148
+          ],
+          "ci95_pigeonhole": [
+            -0.2313,
+            0.0489
+          ],
+          "persons": 118,
+          "dates": 109
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.5069,
+            0.4855,
+            0.469
+          ],
+          "null_c_mean": 0.4871
+        }
+      },
+      "calendar_month_cv": {
+        "age_c": 0.5186,
+        "harmonic_c": 0.4387,
+        "sky_c": 0.4607,
+        "sky_c_ci_two_way": [
+          0.39,
+          0.5315
+        ],
+        "delta_harmonic_vs_age": {
+          "delta_c": -0.0799,
+          "se_two_way": 0.03296,
+          "ci95": [
+            -0.1445,
+            -0.0153
+          ],
+          "ci_bonferroni": [
+            -0.1743,
+            0.0145
+          ],
+          "ci95_iid": [
+            -0.1312,
+            -0.0282
+          ],
+          "ci95_pigeonhole": [
+            -0.1773,
+            0.0237
+          ],
+          "persons": 118,
+          "dates": 109
+        },
+        "null": {
+          "reps": 3,
+          "null_c": [
+            0.4215,
+            0.48,
+            0.5152
+          ],
+          "null_c_mean": 0.4722
+        }
+      },
+      "seconds": 13
+    }
+  },
+  "kp_modern_arrest": {
+    "timing_rules": 51,
+    "half": 1,
+    "n": 615,
+    "c_actual": 0.5201,
+    "c_actual_ci_two_way": [
+      0.499,
+      0.5412
+    ],
+    "c_actual_ci_iid": [
+      0.5035,
+      0.5396
+    ],
+    "c_actual_ci_pigeonhole": [
+      0.4862,
+      0.5559
+    ],
+    "c_mismatched": 0.4925,
+    "delta": {
+      "delta_c": 0.0276,
+      "se_two_way": 0.01421,
+      "ci95": [
+        -0.0003,
+        0.0554
+      ],
+      "ci_bonferroni": [
+        -0.0003,
+        0.0554
+      ],
+      "ci95_iid": [
+        0.0016,
+        0.056
+      ],
+      "ci95_pigeonhole": [
+        -0.0179,
+        0.0743
+      ],
+      "persons": 511,
+      "dates": 483
+    },
+    "placebo_delta": {
+      "delta_c": 0.0177,
+      "se_two_way": 0.01718,
+      "ci95": [
+        -0.016,
+        0.0514
+      ],
+      "ci_bonferroni": [
+        -0.016,
+        0.0514
+      ],
+      "ci95_iid": [
+        -0.0148,
+        0.0497
+      ],
+      "ci95_pigeonhole": [
+        -0.0368,
+        0.0778
+      ],
+      "persons": 400,
+      "dates": 386
+    },
+    "date_clusters": {
+      "days": 3,
+      "sets": 615,
+      "clusters": 483,
+      "largest": 18,
+      "sets_in_shared_clusters": 210
+    },
+    "checks": {
+      "beats_mismatched": false,
+      "above_chance": false,
+      "placebo_clean": true
+    },
+    "pigeonhole_agrees": false,
+    "reproduction": {
+      "published_file": "results_kp_modern_arrest_confirm_20261004_0621.json",
+      "published": {
+        "n": 615,
+        "c_actual": 0.5201,
+        "c_mismatched": 0.4881,
+        "delta_c": 0.032
+      },
+      "recomputed": {
+        "n": 615,
+        "c_actual": 0.5201,
+        "c_mismatched": 0.4925,
+        "delta_c": 0.0276
+      },
+      "matches": false
+    },
+    "confirmed_two_way": null,
+    "WARNING": "does not reproduce the published confirmation (see reproduction): no verdict; find the difference (rules, engine code, data, cache) before interpreting anything here"
+  },
+  "loader": {
+    "ordered_rows": true,
+    "prize_olympics_dropped": true
+  }
+}
